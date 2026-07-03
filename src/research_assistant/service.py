@@ -33,16 +33,23 @@ class ResearchAssistantService:
                 "chosen_index": -1,
                 "chosen_title": "",
             },
-            {"configurable": {"thread_id": thread_id}},
+            self._trace_config(thread_id),
         )
         return self._finalize(thread_id, result)
 
     def resume(self, answer: str, thread_id: str) -> dict:
         result = self._graph.invoke(
             Command(resume=answer),
-            {"configurable": {"thread_id": thread_id}},
+            self._trace_config(thread_id),
         )
         return self._finalize(thread_id, result)
+
+    def _trace_config(self, thread_id: str) -> dict:
+        return {
+            "configurable": {"thread_id": thread_id},
+            "tags": [thread_id],
+            "metadata": {"thread_id": thread_id},
+        }
 
     def _finalize(self, thread_id: str, result: dict) -> dict:
         if "__interrupt__" in result:

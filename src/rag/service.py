@@ -5,6 +5,7 @@ from langchain_core.tools import tool
 from langchain_groq import ChatGroq
 from langchain_ollama import OllamaEmbeddings
 from langchain_qdrant import QdrantVectorStore
+from langsmith import traceable
 
 from rag.config import RAGServiceConfig
 from rag.session_logger import SessionLogger
@@ -88,12 +89,22 @@ class RAGService:
             self._session_logger.set_name(self._name)
         mode = "agent" if self.agentic else "query"
         self._session_logger.start_message(self._message_number, mode, question)
+        trace_extra = {
+            "metadata": {
+                "session_id": self._session_logger.session_id,
+                "message_number": self._message_number,
+                "mode": mode,
+            },
+            "tags": [self._session_logger.session_id],
+        }
 
         try:
             if self.agentic:
-                answer, sources = self._query_agent(question, self._message_number)
+                answer, sources = self._query_agent(
+                    question, self._message_number, langsmith_extra=trace_extra
+                )
             else:
-                answer, sources = self._query_fixed(question)
+                answer, sources = self._query_fixed(question, langsmith_extra=trace_extra)
         except Exception as exc:
             error = _build_error_log(exc)
             self._session_logger.log_message_error(self._message_number, error)
@@ -105,6 +116,7 @@ class RAGService:
     def end_session(self) -> None:
         self._session_logger.end_session()
 
+    @traceable(name="rag_query_fixed", run_type="chain")
     def _query_fixed(self, question: str) -> tuple[str, list[str]]:
         docs = self._retriever.invoke(question)
         chunks = [RetrievedChunk.from_document(doc) for doc in docs]
@@ -113,6 +125,7 @@ class RAGService:
         answer = self._chain.invoke({"question": question, "context": context})
         return answer, sources
 
+    @traceable(name="rag_query_agent", run_type="chain")
     def _query_agent(self, question: str, message_number: int) -> tuple[str, list[str]]:
         sources: list[str] = []
         tool_call_count = 0
