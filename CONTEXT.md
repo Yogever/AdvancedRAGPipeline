@@ -82,7 +82,25 @@ An LLM-generated digest of what the user's existing notes cover about a Topic, p
 One LLM-proposed related topic — a short title plus a one-line rationale — offered to the user as a possible next thing to research. The ResearchAssistant proposes several per Research Session; the user picks exactly one.
 
 ## Research Session
-One run of the ResearchAssistant: a Topic, its Knowledge Summary, the Topic Suggestions generated, and the one the user picked. Persisted as one document in the OperationsDB's `research_sessions` collection. Distinct from a (RAG CLI) Session, which tracks Query/Agent-mode Messages, not topic research.
+One run of the ResearchAssistant: a Topic, its Knowledge Summary, the Topic Suggestions generated, the one the user picked, and the Continuation that followed. Persisted as one document in the OperationsDB's `research_sessions` collection. Distinct from a (RAG CLI) Session, which tracks Query/Agent-mode Messages, not topic research.
 
 ## ResearchAssistant
-The LangGraph-based component that runs a Research Session: checks the Knowledge Summary, proposes Topic Suggestions (optionally consulting web search), and pauses for the user to pick one. The first production use of LangGraph in this codebase — RAGService's agent mode instead uses a hand-rolled tool-calling loop.
+The LangGraph-based component that runs a Research Session: checks the Knowledge Summary, proposes Topic Suggestions (optionally consulting web search), pauses for the user to pick one, then carries out the user's chosen Continuation. The first production use of LangGraph in this codebase — RAGService's agent mode instead uses a hand-rolled tool-calling loop.
+
+## Continuation
+The follow-up action the user picks after choosing a Topic Suggestion, closing out a Research Session. Exactly one of: Primer, Reading List, or Research Scaffold.
+
+## Primer
+A web-informed digest of the chosen topic, displayed in the CLI. The mirror image of a Knowledge Summary: the Knowledge Summary describes what the user's notes already cover; a Primer introduces what they don't.
+
+## Reading List
+A ranked set of web pages (title, URL, snippet) found for the chosen topic. The user picks one and is taken to it — the "directed to a web page" Continuation.
+
+## Research Scaffold
+A folder of Research Notes created in the user's Obsidian vault for the chosen topic — the workspace the user studies in. A workbook, not an encyclopedia: it is deliberately thin so the vault keeps reflecting what the user actually knows.
+
+## Research Note
+One generated file within a Research Scaffold, covering a single Subtopic: a short orientation paragraph, guiding questions to answer while studying, and curated links. Marked with frontmatter identifying it as generated and unread, so untouched Research Notes are distinguishable from notes the user wrote.
+
+## Subtopic
+One facet of a chosen topic, derived by the LLM when building a Research Scaffold. Each Subtopic maps to exactly one Research Note.
