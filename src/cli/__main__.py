@@ -1,12 +1,20 @@
+import sys
+import uuid
+
 import click
+from langgraph.checkpoint.mongodb import MongoDBSaver
 from pymongo import MongoClient
 
 from rag.config import RAGServiceConfig
 from rag.service import RAGService
 from rag.session_logger import SessionLogger
+from research_assistant.config import ResearchAssistantConfig
+from research_assistant.service import ResearchAssistantService
 from shared.logging_config import configure_logging
+from shared.repositories.research_session_repository import ResearchSessionRepository
 from shared.repositories.session_log_repository import SessionLogRepository
 
+sys.stdout.reconfigure(encoding="utf-8")
 configure_logging()
 
 
@@ -14,6 +22,14 @@ def _build_service(config: RAGServiceConfig, agentic: bool, debug: bool, name: s
     db = MongoClient(config.mongodb_uri)[config.mongodb_db_name]
     session_logger = SessionLogger(SessionLogRepository(db))
     return RAGService(config, session_logger, agentic=agentic, debug=debug, name=name)
+
+
+def _build_research_service(config: ResearchAssistantConfig) -> ResearchAssistantService:
+    mongo_client = MongoClient(config.mongodb_uri)
+    db = mongo_client[config.mongodb_db_name]
+    checkpointer = MongoDBSaver(mongo_client, db_name=config.mongodb_db_name)
+    repo = ResearchSessionRepository(db)
+    return ResearchAssistantService(config, checkpointer, repo)
 
 
 def _repl(service: RAGService) -> None:
@@ -77,6 +93,32 @@ def agent(debug: bool, name: str | None):
     service = _build_service(config, agentic=True, debug=debug, name=name)
     click.echo("Agent CLI ready. The model will search your notes as needed. Type 'exit' to quit.\n")
     _repl(service)
+
+
+@cli.command()
+def research():
+    """Suggests what to research next based on what your notes already cover."""
+    config = ResearchAssistantConfig()
+    service = _build_research_service(config)
+
+    topic = click.prompt("Topic", prompt_suffix="> ")
+    thread_id = str(uuid.uuid4())
+    result = service.run(topic, thread_id)
+
+    while "__interrupt__" in result:
+        payload = result["__interrupt__"][0].value
+        if "answer" in payload:
+            click.echo(f"\n{payload['answer']}")
+        else:
+            click.echo(f"\nWhat you already know: {payload['covered']}")
+            click.echo(f"What's missing: {payload['gaps']}")
+        click.echo()
+        for i, s in enumerate(payload["suggestions"], 1):
+            click.echo(f"{i}. {s['title']}\n   {s['rationale']}")
+        answer = click.prompt("\nPick one (or ask a question)", prompt_suffix="> ")
+        result = service.resume(answer, thread_id)
+
+    click.echo(f"\nYou picked: {result['chosen_title']}")
 
 
 if __name__ == "__main__":
