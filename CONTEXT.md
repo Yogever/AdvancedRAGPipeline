@@ -16,10 +16,10 @@ The vector representation of a Chunk, produced by calling an embedding model. Th
 The act of storing an Embedding in the Vector DB. Distinct from embedding: an EmbeddingWorker first *embeds* a Chunk (produces the vector), then *indexes* it (writes it to the Vector DB).
 
 ## VectorStore
-The component that stores Embeddings and supports similarity search over them. Backed by Chroma in the current implementation, wrapped behind an interface so swapping to Qdrant is a small change. Named independently from Chroma so the domain term stays stable if the implementation changes.
+The component that stores Embeddings and supports similarity search over them. Backed by Qdrant in the current implementation. Named independently from Qdrant so the domain term stays stable if the implementation changes again.
 
 ## OperationsDB
-The internal MongoDB instance used for pipeline state that isn't job-queue-level tracking (which belongs to Celery/Redis). Stores: which Documents have been indexed, pagination state for large Documents mid-processing, and Session logs. Not exposed to the user — purely internal to the pipeline.
+The MongoDB instance used for pipeline and application state that isn't job-queue-level tracking (which belongs to Celery/Redis). Stores: which Documents have been indexed, pagination state for large Documents mid-processing, Session logs, LangGraph checkpoints, and Research Sessions. Originally internal-only; now also backs user-facing state like Research Sessions.
 
 ## Ingest Queue
 The queue that carries raw Chunks from Adapters to the EmbeddingManager. Adapters publish one message per Chunk; the EmbeddingManager subscribes and consumes them. Implemented on the same Redis/Celery infrastructure as the Job Queue — Adapters call `send_task("embedding_manager.tasks.ingest_chunk", ...)` without importing EmbeddingManager code directly.
@@ -71,3 +71,18 @@ An opaque, stable, unique string that an Adapter assigns to a Document. No syste
 
 ## Content Hash
 A hash of a Document's raw content, stored in the OperationsDB alongside the `source_id`. The Adapter compares the current hash against the stored hash to decide whether a Document needs re-indexing. A changed hash triggers a full re-index of the Document.
+
+## Topic
+A subject the user names when asking the ResearchAssistant for help — e.g. "distributed systems". The input to a Research Session. Distinct from a Query: a Topic is a broad subject to explore, not a question with a direct answer.
+
+## Knowledge Summary
+An LLM-generated digest of what the user's existing notes cover about a Topic, produced by similarity-searching the VectorStore for the Topic and summarizing the retrieved Chunks. Used to steer Topic Suggestions away from what the user already knows.
+
+## Topic Suggestion
+One LLM-proposed related topic — a short title plus a one-line rationale — offered to the user as a possible next thing to research. The ResearchAssistant proposes several per Research Session; the user picks exactly one.
+
+## Research Session
+One run of the ResearchAssistant: a Topic, its Knowledge Summary, the Topic Suggestions generated, and the one the user picked. Persisted as one document in the OperationsDB's `research_sessions` collection. Distinct from a (RAG CLI) Session, which tracks Query/Agent-mode Messages, not topic research.
+
+## ResearchAssistant
+The LangGraph-based component that runs a Research Session: checks the Knowledge Summary, proposes Topic Suggestions (optionally consulting web search), and pauses for the user to pick one. The first production use of LangGraph in this codebase — RAGService's agent mode instead uses a hand-rolled tool-calling loop.

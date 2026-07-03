@@ -18,3 +18,4 @@ class PipelineConfig(BaseSettings):
     groq_api_key: str = ""
     groq_model_id: str = "llama-3.1-8b-instant"
     qdrant_collection_name: str = "embeddings"
+    tavily_api_key: str = ""
