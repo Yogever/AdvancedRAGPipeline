@@ -10,12 +10,15 @@ from rag.service import RAGService
 from rag.session_logger import SessionLogger
 from research_assistant.config import ResearchAssistantConfig
 from research_assistant.service import ResearchAssistantService
+from shared.config import PipelineConfig
 from shared.logging_config import configure_logging
+from shared.observability import configure_langsmith
 from shared.repositories.research_session_repository import ResearchSessionRepository
 from shared.repositories.session_log_repository import SessionLogRepository
 
 sys.stdout.reconfigure(encoding="utf-8")
 configure_logging()
+configure_langsmith(PipelineConfig())
 
 
 def _build_service(config: RAGServiceConfig, agentic: bool, debug: bool, name: str | None) -> RAGService:
