@@ -32,6 +32,12 @@ class ResearchAssistantService:
                 "followup_answer": "",
                 "chosen_index": -1,
                 "chosen_title": "",
+                "continuation": "",
+                "primer": "",
+                "reading_list": [],
+                "picked_url": "",
+                "subtopics": [],
+                "created_notes": [],
             },
             self._trace_config(thread_id),
         )
@@ -63,6 +69,10 @@ class ResearchAssistantService:
             suggestions=[TopicSuggestion(**s) for s in result["suggestions"]],
             chosen_index=result["chosen_index"],
             chosen_title=result["chosen_title"],
+            continuation=result.get("continuation", ""),
+            primer=result.get("primer", ""),
+            picked_url=result.get("picked_url", ""),
+            created_notes=result.get("created_notes", []),
             started_at=self._started_at.pop(thread_id, datetime.now(timezone.utc)),
             completed_at=datetime.now(timezone.utc),
         )

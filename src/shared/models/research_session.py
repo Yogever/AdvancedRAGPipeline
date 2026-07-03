@@ -18,5 +18,9 @@ class ResearchSession(BaseModel):
     suggestions: list[TopicSuggestion]
     chosen_index: int
     chosen_title: str
+    continuation: str = ""
+    primer: str = ""
+    picked_url: str = ""
+    created_notes: list[str] = []
     started_at: datetime
     completed_at: datetime
