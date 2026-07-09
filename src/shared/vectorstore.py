@@ -1,3 +1,5 @@
+import uuid
+
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
     Distance,
@@ -26,7 +28,7 @@ class VectorStore:
     def has_records(self, source_id: str) -> bool:
         result = self._client.scroll(
             collection_name=self._collection_name,
-            scroll_filter=Filter(must=[FieldCondition(key="source_id", match=MatchValue(value=source_id))]),
+            scroll_filter=Filter(must=[FieldCondition(key="metadata.source_id", match=MatchValue(value=source_id))]),
             limit=1,
             with_payload=False,
             with_vectors=False,
@@ -36,7 +38,7 @@ class VectorStore:
     def delete_by_source(self, source_id: str) -> None:
         self._client.delete(
             collection_name=self._collection_name,
-            points_selector=Filter(must=[FieldCondition(key="source_id", match=MatchValue(value=source_id))]),
+            points_selector=Filter(must=[FieldCondition(key="metadata.source_id", match=MatchValue(value=source_id))]),
         )
 
     def upsert(self, record: VectorRecord) -> None:
@@ -44,7 +46,7 @@ class VectorStore:
             collection_name=self._collection_name,
             points=[
                 PointStruct(
-                    id=abs(hash(record.record_id)) % (2 ** 63),
+                    id=str(uuid.uuid5(uuid.NAMESPACE_URL, record.record_id)),
                     vector=record.embedding,
                     payload={
                         "content": record.content,

@@ -3,8 +3,6 @@ from typing import Literal
 
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langchain_groq import ChatGroq
-from langchain_ollama import OllamaEmbeddings
-from langchain_qdrant import QdrantVectorStore
 from langchain_tavily import TavilySearch
 from langchain_tavily.tavily_search import TavilySearchAPIWrapper
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -16,6 +14,7 @@ from research_assistant.config import ResearchAssistantConfig
 from research_assistant.obsidian_notes import ObsidianNotesClient
 from research_assistant.scaffold import build_scaffold_files, parse_subtopics
 from shared.models.retrieved_chunk import RetrievedChunk
+from shared.retriever import build_retriever
 
 _KNOWLEDGE_SYSTEM_PROMPT = (
     "You are a personal knowledge assistant reasoning about what a user has already studied."
@@ -107,14 +106,7 @@ def _run_tool_loop(llm_with_tools, tool, messages: list, max_iterations: int):
 
 
 def build_graph(config: ResearchAssistantConfig, checkpointer: BaseCheckpointSaver):
-    embeddings = OllamaEmbeddings(model=config.embedding_model_id, base_url=config.ollama_base_url)
-    vectorstore = QdrantVectorStore.from_existing_collection(
-        embedding=embeddings,
-        collection_name=config.qdrant_collection_name,
-        url=f"http://{config.qdrant_host}:{config.qdrant_port}",
-        content_payload_key="content",
-    )
-    retriever = vectorstore.as_retriever(search_kwargs={"k": config.knowledge_top_k})
+    retriever = build_retriever(config, config.knowledge_top_k)
     llm = ChatGroq(model=config.groq_model_id, api_key=config.groq_api_key, temperature=0)
 
     def make_web_search(max_results: int) -> TavilySearch:

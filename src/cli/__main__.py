@@ -161,23 +161,24 @@ def research():
     """Suggests what to research next based on what your notes already cover."""
     config = ResearchAssistantConfig()
     service = _build_research_service(config)
+    topic =' '
+    while topic not in ['exit', 'quit', 'done', '']:
+        topic = click.prompt("Topic", prompt_suffix="> ")
+        thread_id = str(uuid.uuid4())
 
-    topic = click.prompt("Topic", prompt_suffix="> ")
-    thread_id = str(uuid.uuid4())
+        try:
+            result = service.run(topic, thread_id)
+            while "__interrupt__" in result:
+                payload = result["__interrupt__"][0].value
+                prompt = _RESEARCH_PROMPTS[payload.get("kind", "pick_suggestion")]
+                answer = prompt(payload)
+                result = service.resume(answer, thread_id)
+        except ObsidianUnreachableError as exc:
+            click.echo(f"\n{exc}")
+            return
 
-    try:
-        result = service.run(topic, thread_id)
-        while "__interrupt__" in result:
-            payload = result["__interrupt__"][0].value
-            prompt = _RESEARCH_PROMPTS[payload.get("kind", "pick_suggestion")]
-            answer = prompt(payload)
-            result = service.resume(answer, thread_id)
-    except ObsidianUnreachableError as exc:
-        click.echo(f"\n{exc}")
-        return
-
-    _show_research_outcome(result)
-
+        _show_research_outcome(result)
+    click.echo("\nDone.")
 
 if __name__ == "__main__":
     cli()
