@@ -1,5 +1,6 @@
 import sys
 import uuid
+import webbrowser
 
 import click
 from langgraph.checkpoint.mongodb import MongoDBSaver
@@ -9,6 +10,7 @@ from rag.config import RAGServiceConfig
 from rag.service import RAGService
 from rag.session_logger import SessionLogger
 from research_assistant.config import ResearchAssistantConfig
+from research_assistant.obsidian_notes import ObsidianUnreachableError
 from research_assistant.service import ResearchAssistantService
 from shared.config import PipelineConfig
 from shared.logging_config import configure_logging
@@ -98,31 +100,85 @@ def agent(debug: bool, name: str | None):
     _repl(service)
 
 
+def _prompt_pick_suggestion(payload: dict) -> str:
+    if "answer" in payload:
+        click.echo(f"\n{payload['answer']}")
+    else:
+        click.echo(f"\nWhat you already know: {payload['covered']}")
+        click.echo(f"What's missing: {payload['gaps']}")
+    click.echo()
+    for i, s in enumerate(payload["suggestions"], 1):
+        click.echo(f"{i}. {s['title']}\n   {s['rationale']}")
+    return click.prompt("\nPick one (or ask a question)", prompt_suffix="> ")
+
+
+def _prompt_continuation(payload: dict) -> str:
+    if "error" in payload:
+        click.echo(f"\n{payload['error']}")
+    click.echo(f"\nYou picked: {payload['chosen_title']}. How do you want to continue?\n")
+    click.echo("1. Primer — a first orientation, right here in the CLI")
+    click.echo("2. Reading list — pick a web page to open in your browser")
+    click.echo("3. Research notes — create a note scaffold in your Obsidian vault")
+    click.echo("4. Done — just finish")
+    return click.prompt("\nChoose", prompt_suffix="> ")
+
+
+def _prompt_reading_pick(payload: dict) -> str:
+    if "error" in payload:
+        click.echo(f"\n{payload['error']}")
+    click.echo(f"\nReading on {payload['chosen_title']}:\n")
+    for i, item in enumerate(payload["reading_list"], 1):
+        click.echo(f"{i}. {item['title']}\n   {item['url']}\n   {item['snippet']}")
+    return click.prompt("\nPick a page to open", prompt_suffix="> ")
+
+
+_RESEARCH_PROMPTS = {
+    "pick_suggestion": _prompt_pick_suggestion,
+    "continuation": _prompt_continuation,
+    "reading_list": _prompt_reading_pick,
+}
+
+
+def _show_research_outcome(result: dict) -> None:
+    continuation = result.get("continuation", "")
+    if continuation == "primer":
+        click.echo(f"\n{result['primer']}")
+    elif continuation == "reading_list":
+        if result.get("picked_url"):
+            click.echo(f"\nOpening {result['picked_url']}")
+            webbrowser.open(result["picked_url"])
+        else:
+            click.echo("\nNo web results found for that topic.")
+    elif continuation == "scaffold":
+        click.echo("\nCreated in your vault:")
+        for path in result["created_notes"]:
+            click.echo(f"  {path}")
+    click.echo(f"\nHappy researching: {result['chosen_title']}")
+
+
 @cli.command()
 def research():
     """Suggests what to research next based on what your notes already cover."""
     config = ResearchAssistantConfig()
     service = _build_research_service(config)
+    topic =' '
+    while topic not in ['exit', 'quit', 'done', '']:
+        topic = click.prompt("Topic", prompt_suffix="> ")
+        thread_id = str(uuid.uuid4())
 
-    topic = click.prompt("Topic", prompt_suffix="> ")
-    thread_id = str(uuid.uuid4())
-    result = service.run(topic, thread_id)
+        try:
+            result = service.run(topic, thread_id)
+            while "__interrupt__" in result:
+                payload = result["__interrupt__"][0].value
+                prompt = _RESEARCH_PROMPTS[payload.get("kind", "pick_suggestion")]
+                answer = prompt(payload)
+                result = service.resume(answer, thread_id)
+        except ObsidianUnreachableError as exc:
+            click.echo(f"\n{exc}")
+            return
 
-    while "__interrupt__" in result:
-        payload = result["__interrupt__"][0].value
-        if "answer" in payload:
-            click.echo(f"\n{payload['answer']}")
-        else:
-            click.echo(f"\nWhat you already know: {payload['covered']}")
-            click.echo(f"What's missing: {payload['gaps']}")
-        click.echo()
-        for i, s in enumerate(payload["suggestions"], 1):
-            click.echo(f"{i}. {s['title']}\n   {s['rationale']}")
-        answer = click.prompt("\nPick one (or ask a question)", prompt_suffix="> ")
-        result = service.resume(answer, thread_id)
-
-    click.echo(f"\nYou picked: {result['chosen_title']}")
-
+        _show_research_outcome(result)
+    click.echo("\nDone.")
 
 if __name__ == "__main__":
     cli()

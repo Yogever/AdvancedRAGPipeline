@@ -3,14 +3,13 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
 from langchain_groq import ChatGroq
-from langchain_ollama import OllamaEmbeddings
-from langchain_qdrant import QdrantVectorStore
 from langsmith import traceable
 
 from rag.config import RAGServiceConfig
 from rag.session_logger import SessionLogger
 from shared.models.retrieved_chunk import RetrievedChunk
 from shared.models.session_log import ErrorLog, ToolCallLog
+from shared.retriever import build_retriever
 
 _FIXED_PROMPT = ChatPromptTemplate.from_template(
     "You are a personal knowledge assistant. The context below comes exclusively from the user's own notes "
@@ -61,17 +60,7 @@ class RAGService:
         debug: bool = False,
         name: str | None = None,
     ):
-        embeddings = OllamaEmbeddings(
-            model=config.embedding_model_id,
-            base_url=config.ollama_base_url,
-        )
-        vectorstore = QdrantVectorStore.from_existing_collection(
-            embedding=embeddings,
-            collection_name=config.qdrant_collection_name,
-            url=f"http://{config.qdrant_host}:{config.qdrant_port}",
-            content_payload_key="content",
-        )
-        self._retriever = vectorstore.as_retriever(search_kwargs={"k": config.top_k})
+        self._retriever = build_retriever(config, config.top_k)
         self.agentic = agentic
         self._debug = debug
         llm = ChatGroq(model=config.groq_model_id, api_key=config.groq_api_key)
