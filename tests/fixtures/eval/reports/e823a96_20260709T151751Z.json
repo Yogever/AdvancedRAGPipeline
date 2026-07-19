@@ -1,0 +1,14 @@
+{
+  "timestamp": "20260709T151751Z",
+  "git_sha": "e823a96",
+  "git_dirty": true,
+  "golden_set_count": 38,
+  "non_refusal_count": 34,
+  "retrieval_metrics": {
+    "recall@1": 0.6029411764705882,
+    "recall@3": 0.7794117647058824,
+    "recall@5": 0.8088235294117647,
+    "mrr": 0.711764705882353,
+    "ndcg@5": 0.762049455385865
+  }
+}
