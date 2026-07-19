@@ -23,3 +23,6 @@ class PipelineConfig(BaseSettings):
     langsmith_api_key: str = ""
     langsmith_project: str = "advanced-rag-pipeline"
     langsmith_endpoint: str = ""
+    rerank_enabled: bool = True
+    rerank_model_id: str = "BAAI/bge-reranker-v2-m3"
+    rerank_fetch_k: int = 20

@@ -216,3 +216,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / JS tooling
+node_modules/
+package.json
+package-lock.json
+skills-lock.json
+
+# IDE / editor
+.idea/
+
+# Claude Code local
+.claude/
+.agents/
+
+# Build / scratch output
+graphify-out/
+thoughts.md
+langsmith_test.py
