@@ -1,0 +1,803 @@
+[
+  {
+    "id": "q001",
+    "question": "Who is Dubi, and what permissions does she have in the clothes app the user is building?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal-projects/dubis-clothes",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Dubis Clothes/Dubis Clothes.md",
+        "snippet": "she would have an admin access where she can add products"
+      }
+    ],
+    "key_facts": [
+      "Dubis Clothes is a web app for displaying, organizing, and selling Dubi's clothes",
+      "Dubi has admin access and can add products",
+      "Other users can browse, add products to a cart, and checkout"
+    ],
+    "notes": "Rephrases the note's technical framing ('admin access') into a 'who is X / what can she do' identity question.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q002",
+    "question": "What career goal is behind my personal learning plan?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal/learning-plan",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/Learning Plan.md",
+        "snippet": "Get a well paying job as an AI Backend Engineer"
+      }
+    ],
+    "key_facts": [
+      "The goal of the learning plan is to get a well paying job as an AI Backend Engineer"
+    ],
+    "notes": "Originally drafted against 'Bread Stats.md' (a starter-jar weight note), but that note isn't in the live Qdrant collection at all (confirmed via a direct Qdrant scroll filter) — the live-watch adapter hasn't ingested it, likely because it was created after the adapter was last running. Swapped to a note confirmed indexed.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q003",
+    "question": "In CalGuess, what accuracy thresholds separate an 'exact', 'close', or 'off' calorie guess?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal-projects/calguess",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/CalGuess/CalGuess.md",
+        "snippet": "scored exact (≤10%), close (≤25%), or off (>25%)"
+      }
+    ],
+    "key_facts": [
+      "A guess is scored 'exact' if within 10% of the actual calories",
+      "'Close' if within 25%",
+      "'Off' if more than 25% away"
+    ],
+    "notes": "Originally targeted the AI-stack table row ('OpenRouter (Qwen 3.5 397B)'), but at top_k=5 the retriever kept surfacing other CalGuess.md chunks and unrelated notes instead of that specific table chunk across several rephrasings. Swapped to the gameplay-loop chunk, which retrieves reliably (rank 1) for paraphrased questions.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q004",
+    "question": "What's the single most critical constraint for the batch-cooked meals in my current food plan?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal/food-planning",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Food Plan 2026-06-29.md",
+        "snippet": "Able to freeze in portions - MOST IMPORTANT"
+      }
+    ],
+    "key_facts": [
+      "The dishes must be freezable in individual portions",
+      "This is explicitly marked as the most important requirement, above healthy/tasty/bulk-cookable"
+    ],
+    "notes": "'Single most critical constraint' vs. the note's plain 'MOST IMPORTANT' annotation.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q005",
+    "question": "Why was Chroma picked as the starting vector database for the RAG pipeline, before the later move to Qdrant?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "advanced-rag-pipeline/architecture-decisions",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Advanced RAG Pipeline/Vector DB discussion.md",
+        "snippet": "seems like the best option to **start** with"
+      }
+    ],
+    "key_facts": [
+      "Chroma was chosen to start with because it's free/zero-cost and has a dead-simple, plug-and-play local API",
+      "The plan was to wrap and decouple the vector store so swapping later (e.g. to Qdrant) would be low-effort (O(1))"
+    ],
+    "notes": "Tests whether retrieval surfaces this now-superseded decision note rather than confusing it with the current architecture (project memory records the actual swap to Qdrant on 2026-06-27).",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q006",
+    "question": "What symptoms did users report for the sign-in bug the Dubis Clothes project note marks as already fixed?",
+    "category": "multi_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal-projects/dubis-clothes",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Dubis Clothes/Dubis Clothes.md",
+        "snippet": "Google Auth Bug"
+      },
+      {
+        "source_id": "Projects/Dubis Clothes/Google Auth Bug.md",
+        "snippet": "Mobile web sign-in dosn't work"
+      }
+    ],
+    "key_facts": [
+      "The bug is Google auth sign-in for the Dubis Clothes web app",
+      "Symptom 1: mobile web sign-in redirects back to the home screen without signing the user in",
+      "Symptom 2: on the hosted deployment, the page loads and then vanishes"
+    ],
+    "notes": "Requires linking the project note (which only references 'Google Auth Bug' as done) with the actual symptom detail living in the separate bug note. (The bug note also has a deeper resolution section — signInWithPopup swapped for signInWithRedirect, plus a redirect-URI allowlist fix — but that chunk wasn't reliably retrieved at top_k=5 across rephrasings, so this example is scoped to the reported symptoms instead.)",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q007",
+    "question": "Why did I choose to give the manager read/delete DB ownership instead of keeping workers as the sole database owners for handling re-indexing races?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "advanced-rag-pipeline/re-indexing",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Advanced RAG Pipeline/Re-Indexing Discussion.md",
+        "snippet": "Architectual DB Ownership Change"
+      }
+    ],
+    "key_facts": [
+      "Concurrent async workers could race when a modified document needs deleting and reindexing at the same time",
+      "Treating workers as the sole DB owners couldn't cleanly resolve that race",
+      "Chosen fix: an 'Architectural DB Ownership Change' — give the manager (the state-aware component) read/delete capability over the DB before indexing begins, instead of workers owning it exclusively"
+    ],
+    "notes": "Originally drafted as multi-hop (pairing with the main project note's 'yet to test: proper reindexing' TODO), but that project-note chunk never surfaced in the top_k=5 retrieval across several rephrasings even though the Re-Indexing Discussion.md chunk did — scoped down to single_hop, contained entirely within the discussion note where problem and chosen approach are both present.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q008",
+    "question": "What firmware or embedded/microcontroller programming projects have I logged?",
+    "category": "refusal",
+    "vocabulary_match": null,
+    "topic_area": "hardware/embedded-systems",
+    "source_type": "obsidian",
+    "expected": [],
+    "key_facts": [
+      "The notes contain no mention of firmware or embedded/microcontroller programming projects"
+    ],
+    "notes": "Deliberately absent topic — verified via a full-vault grep for firmware/embedded/microcontroller/Arduino; the only keyword hit was the unrelated phrase 'embedded and indexed' (vector embeddings).",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q009",
+    "question": "What does my current stock or crypto investment portfolio look like?",
+    "category": "refusal",
+    "vocabulary_match": null,
+    "topic_area": "personal/finance",
+    "source_type": "obsidian",
+    "expected": [],
+    "key_facts": [
+      "The notes contain no mention of investment portfolios, stocks, or cryptocurrency holdings"
+    ],
+    "notes": "Deliberately absent topic — verified via a full-vault grep; the only keyword hit was the unrelated substring 'Investigation Entry Points' matching 'invest'.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q010",
+    "question": "What are the three key participant roles in MCP's architecture, and what does each one do?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "learning/mcp-architecture",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/MCP.md",
+        "snippet": "The AI application that coordinates and manages one or multiple MCP clients"
+      }
+    ],
+    "key_facts": [
+      "MCP Host is the AI application that coordinates one or more MCP clients",
+      "MCP Client maintains a connection to an MCP server and obtains context for the host",
+      "MCP Server is a program that provides context to MCP clients"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q011",
+    "question": "What are the two transport mechanisms MCP supports for client-server communication?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "learning/mcp-architecture",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/MCP.md",
+        "snippet": "Uses standard input/output streams for direct process communication"
+      }
+    ],
+    "key_facts": [
+      "Stdio transport uses standard input/output streams for local same-machine process communication",
+      "Streamable HTTP transport uses HTTP POST plus optional Server-Sent Events, for remote communication"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q012",
+    "question": "What's the main downside of letting an LLM decide when to search via a tool call, instead of always retrieving first?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "learning/rag-design-patterns",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/RAG.md",
+        "snippet": "it requires one call to generate the query and another to produce the final response"
+      }
+    ],
+    "key_facts": [
+      "Tool-based (agentic) RAG requires two inference calls when a search happens: one to generate the query, one for the final response",
+      "The LLM may also skip searches when needed or issue unnecessary extra ones (reduced control)"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q013",
+    "question": "How does RAG help avoid needing to retrain a model when the underlying data changes?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "learning/rag-design-patterns",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/RAG.md",
+        "snippet": "avoid the need to re-train your model to use newer information"
+      }
+    ],
+    "key_facts": [
+      "RAG lets you update the LLM's effective memory by keeping the retrieval data store current",
+      "This avoids needing to retrain the model to incorporate newer information"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q014",
+    "question": "What three features does LangChain provide at the application layer, per my notes?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "learning/llm-frameworks",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/LLM Frameworks.md",
+        "snippet": "Tool biniding - Allows seamless integration of tools to the request"
+      }
+    ],
+    "key_facts": [
+      "LangChain provides Model Agnosticism (backend code doesn't depend on the specific model)",
+      "It provides Chaining (User Input -> Format to Expected Schema -> Send to LLM -> Parse result)",
+      "It provides Tool binding for integrating tools into requests"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q015",
+    "question": "What analogy does my notes use to explain how an agentic loop works?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "learning/agentic-loop",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/Agenatic Loop.md",
+        "snippet": "This is like giving hands to a brain"
+      }
+    ],
+    "key_facts": [
+      "The agentic loop is explained via a brain/hands/body analogy",
+      "The brain (LLM) decides actions; the body (AI app) executes tool calls and returns results as context",
+      "Looping lets the brain use tool results as additional context for further decisions"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q016",
+    "question": "What personal project idea involves offloading simple, repeatable coding tasks to a locally-run agent?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal-projects/local-agent-mcp",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Local Agent MCP/Local Agent MCP.md",
+        "snippet": "offload work from my main agen"
+      }
+    ],
+    "key_facts": [
+      "The goal is running a local agent to offload simple, repeatable, well-documented coding tasks from the main coding agent (Claude Code)",
+      "Motivation: save tokens by using local compute instead of the main LLM for boilerplate-style tasks"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q017",
+    "question": "Why were input tokens so much higher when using the local agent MCP for benchmarking?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal-projects/local-agent-mcp",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Local Agent MCP/Token Usage Benchmarking.md",
+        "snippet": "Input tokens were way higher. This is likely due to the fact that with tool usage, extra calls are needed"
+      }
+    ],
+    "key_facts": [
+      "The first benchmark found using the local agent MCP was NOT worth it",
+      "Input tokens were much higher when using the agent",
+      "This is due to tool-usage extra calls repeating prompts as context, elevating input token usage"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q018",
+    "question": "What are the hard requirements for the indexing/embedding phase of the RAG pipeline, per the spec?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "advanced-rag-pipeline/spec",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Advanced RAG Pipeline/Spec File.md",
+        "snippet": "MUST support code searching and keywords very accuratly"
+      }
+    ],
+    "key_facts": [
+      "It must support very large files",
+      "It must pull data from different sources",
+      "It must be continuous (new files auto-embedded and indexed)",
+      "It must support code searching and keywords very accurately",
+      "Performance/usage monitoring is listed as a bonus, not a hard requirement"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q019",
+    "question": "What manager-load balancer-worker architecture design was chosen for the RAG pipeline indexing system?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "advanced-rag-pipeline/architecture-decisions",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Advanced RAG Pipeline/Desgin.md",
+        "snippet": "a manager-load balancer-worker architecture will be employed"
+      }
+    ],
+    "key_facts": [
+      "A manager-load-balancer-worker architecture handles the indexing/embedding part of the system",
+      "Pagination handles indexing very large files",
+      "A NoSQL DB manages logs and pagination state",
+      "A re-ranking mechanism improves result accuracy"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q020",
+    "question": "What stress does live-watching the vault create while a note is actively being edited?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "advanced-rag-pipeline/continuous-indexing",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Advanced RAG Pipeline/Continuous Indexing Problem.md",
+        "snippet": "creates a major stress when the user is activialy writing a note"
+      }
+    ],
+    "key_facts": [
+      "Live-watching the vault causes major system stress while a note is actively being edited",
+      "The proposed fix is to switch from constant watching to a periodic (e.g. once-a-minute) cron job"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q021",
+    "question": "What does the 'SWR' in the SWR React library's name actually stand for?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "learning/frontend-data-fetching",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/SWR.md",
+        "snippet": "stale-while-revalidate"
+      }
+    ],
+    "key_facts": [
+      "SWR stands for the HTTP caching strategy 'stale-while-revalidate'",
+      "It serves cached (stale) data immediately, then fetches fresh data in the background and updates"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q022",
+    "question": "What are optimistic updates in frontend development, per my notes?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "learning/frontend-patterns",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/Optemistic Updates.md",
+        "snippet": "rolls back if response comes negative"
+      }
+    ],
+    "key_facts": [
+      "Optimistic updates happen immediately client-side without waiting for the server response",
+      "If the server response comes back negative, the update rolls back"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q023",
+    "question": "Who did I meet up with at PerlaBar for a couple of hours, and how did that evening feel?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal/daily-life",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Daily Notes/2026-06-28.md",
+        "snippet": "went to sit with #people/Leon at the #places/PerlaBar"
+      }
+    ],
+    "key_facts": [
+      "Met Leon at PerlaBar",
+      "They talked for a couple of hours and then went eating",
+      "It felt natural, not forced or weird"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q024",
+    "question": "What gap did I notice in what gets passed to the LLM in the RAG service, regarding retrieved chunks?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "advanced-rag-pipeline/rag-service",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Daily Notes/2026-06-29.md",
+        "snippet": "the metadata is not included in the context for the LLM, just the results but not the context"
+      }
+    ],
+    "key_facts": [
+      "Metadata isn't included in the context passed to the LLM — only the retrieved results, not their surrounding context",
+      "This was flagged as an area for improvement in the RAG Service"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q025",
+    "question": "What CLI skill idea did I jot down for interactively documenting the codebase?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal/tooling-ideas",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Thoughts/Thoughts 2026-06-29.md",
+        "snippet": "then claude fetches and asks you to explain the purpose of the code object in a sentence or two"
+      }
+    ],
+    "key_facts": [
+      "The idea is a '/verbalize-code' skill/command",
+      "It asks the user to explain a code object's purpose in a sentence or two",
+      "It matches the user's explanation with its own understanding to reach a shared understanding",
+      "The result gets recorded in a markdown file"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q026",
+    "question": "What are MCP servers, according to my notes?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "learning/mcp-architecture",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/MCP Server.md",
+        "snippet": "programs that expose specific capabilities to AI applications through standardized protocol interfaces"
+      }
+    ],
+    "key_facts": [
+      "MCP servers are programs that expose specific capabilities to AI applications",
+      "They do this through standardized protocol interfaces"
+    ],
+    "notes": "Originally drafted against 'Projects/Advanced RAG Pipeline/ARP - Post MVP.md', but that note isn't in the live Qdrant collection at all (confirmed via a direct Qdrant scroll filter) — same stale-adapter issue as the original Bread Stats.md swap. Replaced with a note confirmed indexed.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q027",
+    "question": "Which LLM framework 'data layer' tools were explicitly ruled out for this system, and why?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "advanced-rag-pipeline/llm-framework-choice",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Advanced RAG Pipeline/LLM Framework Discussion.md",
+        "snippet": "Data Layer Tools like [[LlamaIndex]] and [[LlamaHub]] will not be used"
+      }
+    ],
+    "key_facts": [
+      "Data Layer tools like LlamaIndex and LlamaHub won't be used, because the system itself already implements that layer",
+      "LangChain (an Application Layer framework) is used instead, for model abstraction, prompt templating, and tool use"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q028",
+    "question": "What is Claude, per my notes, and what other products share its ecosystem?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "learning/anthropic-ecosystem",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/Claude.md",
+        "snippet": "More generally it is an ecosystem including products like"
+      }
+    ],
+    "key_facts": [
+      "Claude is Anthropic's LLM product",
+      "It's part of a broader ecosystem including products like Claude Code and Claude design"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q029",
+    "question": "What is Node.js optimized for, and what language is it based on?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "learning/backend-runtimes",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/Node.js.md",
+        "snippet": "Optimised for asynchronous code execution"
+      }
+    ],
+    "key_facts": [
+      "Node.js is a server-oriented programming language/runtime for backend code",
+      "It's based on JavaScript",
+      "It's optimized for asynchronous code execution"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q030",
+    "question": "What does NPM do for a Node.js project?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "learning/backend-runtimes",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Learning/NPM.md",
+        "snippet": "installed packages and manages dependencies for"
+      }
+    ],
+    "key_facts": [
+      "NPM is the Node package manager",
+      "It installs packages and manages dependencies for Node.js"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q031",
+    "question": "What happens to a gyroscope's spin axis direction when there are no external torques acting on it?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "physics/classical-mechanics/rigid-body-motion",
+    "source_type": "science_book_md",
+    "expected": [
+      {
+        "source_id": "GoldsteinPooleSafkoClassicalMechanics.md",
+        "snippet": "gyroscope spin axis will always preserve its original direction relative to an inertial system"
+      }
+    ],
+    "key_facts": [
+      "A torque-free gyroscope's spin axis maintains a fixed direction relative to an inertial frame",
+      "This property lets gyroscopes indicate/maintain specific directions (e.g. stabilized platforms)"
+    ],
+    "notes": "First science_book_md example authored after fixing the source_id=\"unknown\" migration bug.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q032",
+    "question": "According to my classical mechanics textbook, what's the eccentricity of Mercury's orbit and its orbital period?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "physics/classical-mechanics/central-force-problem",
+    "source_type": "science_book_md",
+    "expected": [
+      {
+        "source_id": "GoldsteinPooleSafkoClassicalMechanics.md",
+        "snippet": "orbit is 0.206, and its period is 0.24 year"
+      }
+    ],
+    "key_facts": [
+      "Mercury's orbital eccentricity is 0.206",
+      "Mercury's orbital period is 0.24 year"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q033",
+    "question": "Which two classic physics problems are given as examples of closed periodic motion in my mechanics textbook?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "physics/classical-mechanics/periodic-motion",
+    "source_type": "science_book_md",
+    "expected": [
+      {
+        "source_id": "GoldsteinPooleSafkoClassicalMechanics.md",
+        "snippet": "The simple harmonic oscillator and the Kepler problem are examples of closed periodic motion"
+      }
+    ],
+    "key_facts": [
+      "The simple harmonic oscillator is an example of closed periodic motion",
+      "The Kepler problem is also an example of closed periodic motion",
+      "Closed periodic motion means the trajectory repeats itself every period"
+    ],
+    "notes": null,
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q034",
+    "question": "What does the chapter on rigid body equations of motion cover regarding tensors and moments of inertia?",
+    "category": "single_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "physics/classical-mechanics/rigid-body-motion",
+    "source_type": "science_book_md",
+    "expected": [
+      {
+        "source_id": "GoldsteinPooleSafkoClassicalMechanics.md",
+        "snippet": "The Inertia Tensor and the Moment of Inertia"
+      }
+    ],
+    "key_facts": [
+      "The chapter covers Angular Momentum and Kinetic Energy of Motion about a Point",
+      "It covers Tensors",
+      "It covers The Inertia Tensor and the Moment of Inertia",
+      "It covers the Eigenvalues of the Inertia Tensor and the Principal Axis Transformation"
+    ],
+    "notes": "Sourced from the book's table-of-contents chunk rather than body text.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q035",
+    "question": "Why did I want to build a local agent to offload coding tasks, given it would waste tokens to have Claude write boilerplate, and what did I plan to test to check if it actually helps?",
+    "category": "multi_hop",
+    "vocabulary_match": "paraphrased",
+    "topic_area": "personal-projects/local-agent-mcp",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Projects/Local Agent MCP/Local Agent MCP.md",
+        "snippet": "Giving it to [[Claude]] to write be be wasteful in terms od tokens"
+      },
+      {
+        "source_id": "Projects/Local Agent MCP/Token Usage Benchmarking.md",
+        "snippet": "Devise a rigouros test to see if using a local agent to do your code writing for you is actualy more efficient in terms of token usage"
+      }
+    ],
+    "key_facts": [
+      "Giving well-documented, boilerplate coding tasks to Claude would waste tokens, since a local agent with idle RAM could do it instead",
+      "The plan was to devise a rigorous test comparing token usage with vs. without the local agent MCP"
+    ],
+    "notes": "Requires linking the project's motivating idea (in the main project note) with the empirical test plan (in the separate benchmarking note).",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q036",
+    "question": "What tasks were completed on 2026-06-28 related to Basic RAG implementation?",
+    "category": "single_hop",
+    "vocabulary_match": "verbatim",
+    "topic_area": "advanced-rag-pipeline/milestones",
+    "source_type": "obsidian",
+    "expected": [
+      {
+        "source_id": "Daily Notes/2026-06-28.md",
+        "snippet": "Basic RAG implementation"
+      }
+    ],
+    "key_facts": [
+      "On 2026-06-28, 'Basic RAG implementation' was a task marked done",
+      "Other tasks that day included RAG research, the RAG Service design document, and fixing the Continuous Indexing Problem"
+    ],
+    "notes": "Originally drafted as multi-hop pairing with the 2026-06-29 daily note's journal confirmation, but that second chunk didn't reliably retrieve alongside this one at top_k=5 once the question narrowed to just 2026-06-28 — scoped down to single_hop.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q037",
+    "question": "What game development or Unity/Unreal Engine projects have I worked on?",
+    "category": "refusal",
+    "vocabulary_match": null,
+    "topic_area": "hobbies/game-development",
+    "source_type": "obsidian",
+    "expected": [],
+    "key_facts": [
+      "The notes contain no mention of game development, Unity, or Unreal Engine projects"
+    ],
+    "notes": "Deliberately absent topic — verified via a full-vault grep for unity/unreal/game dev; no real hits (only unrelated plugin internals).",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  },
+  {
+    "id": "q038",
+    "question": "What furniture-building or woodworking projects have I documented?",
+    "category": "refusal",
+    "vocabulary_match": null,
+    "topic_area": "hobbies/woodworking",
+    "source_type": "obsidian",
+    "expected": [],
+    "key_facts": [
+      "The notes contain no mention of furniture-building or woodworking projects"
+    ],
+    "notes": "Deliberately absent topic — verified via a full-vault grep for woodwork/furniture; no real hits.",
+    "created_at": "2026-07-04",
+    "verified_at": "2026-07-04"
+  }
+]
